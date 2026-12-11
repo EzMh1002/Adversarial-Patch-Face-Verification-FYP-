@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+data/
+models/
+outputs/
+external/
+backups/
+*.docx
+*.zip

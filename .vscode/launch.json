@@ -1,0 +1,66 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run everything",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "fyp_ums.cli",
+      "args": ["all"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONPATH": "${workspaceFolder}\\src" },
+      "justMyCode": false
+    },
+    {
+      "name": "Run one stage (pick from list)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "fyp_ums.cli",
+      "args": ["${input:stage}"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONPATH": "${workspaceFolder}\\src" },
+      "justMyCode": false
+    },
+    {
+      "name": "Quick run (small subset)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "fyp_ums.cli",
+      "args": ["all", "--limit-val", "300", "--limit-test", "300", "--pairs-per-condition", "4"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONPATH": "${workspaceFolder}\\src" },
+      "justMyCode": false
+    },
+    {
+      "name": "Check environment",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}\\scripts\\check_environment.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "justMyCode": false
+    },
+    {
+      "name": "Debug the current file",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONPATH": "${workspaceFolder}\\src" },
+      "justMyCode": false
+    }
+  ],
+  "inputs": [
+    {
+      "id": "stage",
+      "type": "pickString",
+      "description": "Which stage?",
+      "default": "baseline",
+      "options": ["make-pairs", "baseline", "make-patches", "apply-patches", "attacked", "detect", "reconstruct", "defended", "compare"]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+# One environment runs the whole pipeline. Python 3.11 (3.10 also works).
+torch==2.2.2
+torchvision==0.17.2
+facenet-pytorch==2.6.0
+numpy==1.26.4
+Pillow==10.2.0
+opencv-python==4.11.0.86
+scikit-image>=0.22,<0.25
+scikit-learn>=1.3,<1.6
+pandas>=2.0,<3.0
+tqdm>=4.66,<5.0
+# LaMa. Install "fire>=0.6" first: older fire has no wheel and fails to build.
+fire>=0.6
+simple-lama-inpainting==0.1.2

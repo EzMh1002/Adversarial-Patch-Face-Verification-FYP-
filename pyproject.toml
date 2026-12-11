@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fyp-ums"
+version = "1.0.0"
+description = "Adversarial patch detection and reconstruction-based defense for face verification."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch",
+    "torchvision",
+    "numpy",
+    "Pillow",
+    "opencv-python",
+    "scikit-image",
+    "scikit-learn",
+    "pandas",
+    "tqdm",
+]
+
+[project.scripts]
+fyp-ums = "fyp_ums.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

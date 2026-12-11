@@ -1,0 +1,36 @@
+{
+  // The project's own virtual environment, created by scripts\setup.ps1 or by
+  // the "1: Set up environment" task.
+  "python.defaultInterpreterPath": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+  "python.terminal.activateEnvironment": true,
+
+  // The package lives in src/, so the editor and any terminal need it on the
+  // path for "import fyp_ums" to resolve.
+  "python.analysis.extraPaths": ["${workspaceFolder}/src"],
+  "python.autoComplete.extraPaths": ["${workspaceFolder}/src"],
+  "terminal.integrated.env.windows": {
+    "PYTHONPATH": "${workspaceFolder}\\src",
+    "PYTHONUNBUFFERED": "1"
+  },
+
+  "python.testing.unittestEnabled": true,
+  "python.testing.pytestEnabled": false,
+  "python.testing.unittestArgs": ["-v", "-s", "./tests", "-p", "test_*.py"],
+
+  // Keep the explorer readable: generated or very large folders.
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/*.egg-info": true,
+    ".venv": true
+  },
+  "search.exclude": {
+    "outputs/patched_images": true,
+    "outputs/masks": true,
+    "outputs/reconstructed": true,
+    "models": true,
+    "external": true
+  },
+
+  "files.trimTrailingWhitespace": true,
+  "[python]": { "editor.rulers": [88] }
+}

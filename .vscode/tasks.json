@@ -1,0 +1,324 @@
+{
+  "version": "2.0.0",
+  "options": {
+    "cwd": "${workspaceFolder}",
+    "env": {
+      "PYTHONPATH": "${workspaceFolder}\\src",
+      "PYTHONUNBUFFERED": "1"
+    }
+  },
+  "presentation": {
+    "echo": true,
+    "reveal": "always",
+    "panel": "dedicated",
+    "clear": true
+  },
+  "tasks": [
+    {
+      "label": "1: Set up environment",
+      "detail": "Creates .venv and installs everything. Run this once, first.",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\setup.ps1"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "2: Check environment",
+      "detail": "Reports what is present and what is missing.",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\run_logged.ps1",
+        "-Name",
+        "check",
+        "scripts\\check_environment.py"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "3: Run everything (all nine stages)",
+      "detail": "The full experiment. This is the long one.",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\run_logged.ps1",
+        "-Name",
+        "all",
+        "-m",
+        "fyp_ums.cli",
+        "all"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Full run for Chapter 5 (100 pairs per condition)",
+      "detail": "All stages with 100 test pairs per patch condition (2,700 patched rows). Several hours.",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\run_logged.ps1",
+        "-Name",
+        "full100",
+        "-m",
+        "fyp_ums.cli",
+        "all",
+        "--pairs-per-condition",
+        "100"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Full run for Chapter 5 - no sleep (100 pairs)",
+      "detail": "Same as the 100-pair full run, but keeps the computer awake until it finishes.",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\run_awake.ps1",
+        "-Name",
+        "full100_awake",
+        "-m",
+        "fyp_ums.cli",
+        "all",
+        "--pairs-per-condition",
+        "100"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "FINAL RUN - all stages with optimised attack (100 pairs, no sleep)",
+      "detail": "Every stage, including the optimised-patch attack, with 100 pairs per condition. Keeps the computer awake. Many hours.",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\run_awake.ps1",
+        "-Name",
+        "final_run",
+        "-m",
+        "fyp_ums.cli",
+        "all",
+        "--pairs-per-condition",
+        "100"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "4: Show results summary",
+      "detail": "Prints the headline tables from outputs\\results.",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\run_logged.ps1",
+        "-Name",
+        "summary",
+        "scripts\\summarise.py"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Tune detectors on validation (Section 4.6)",
+      "detail": "Sweeps both localisers on a validation patched set and freezes the winner.",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\run_logged.ps1",
+        "-Name",
+        "tune",
+        "-m",
+        "fyp_ums.cli",
+        "tune"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Re-run detect onwards (after tuning)",
+      "detail": "detect, reconstruct, defended and compare, with the frozen constants.",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\run_logged.ps1",
+        "-Name",
+        "retune_chain",
+        "scripts\\run_chain.py"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Quick run (small subset)",
+      "detail": "Fewer pairs, for checking the pipeline works before a full run.",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\run_logged.ps1",
+        "-Name",
+        "quick",
+        "-m",
+        "fyp_ums.cli",
+        "all",
+        "--limit-val",
+        "300",
+        "--limit-test",
+        "300",
+        "--pairs-per-condition",
+        "4"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Run a single stage...",
+      "detail": "Pick one stage from the list.",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\run_logged.ps1",
+        "-Name",
+        "stage",
+        "-m",
+        "fyp_ums.cli",
+        "${input:stage}"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Rebuild C1 and C3 only (after adding the DeepFill checkpoint)",
+      "detail": "Re-runs reconstruction, verification and the comparison for the DeepFill combinations.",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\run_logged.ps1",
+        "-Name",
+        "deepfill",
+        "-m",
+        "fyp_ums.cli",
+        "reconstruct",
+        "--combinations",
+        "C1,C3"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Run tests",
+      "detail": "Unit tests. No dataset or models needed.",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\run_logged.ps1",
+        "-Name",
+        "tests",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Download model checkpoints",
+      "detail": "Re-fetches the FaceNet and LaMa weights if they go missing.",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\run_logged.ps1",
+        "-Name",
+        "download",
+        "scripts\\download_models.py"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Open results folder",
+      "type": "shell",
+      "command": "explorer",
+      "args": [
+        "${workspaceFolder}\\outputs\\results"
+      ],
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "stage",
+      "type": "pickString",
+      "description": "Which stage?",
+      "default": "make-pairs",
+      "options": [
+        "make-pairs",
+        "baseline",
+        "make-patches",
+        "apply-patches",
+        "attacked",
+        "detect",
+        "reconstruct",
+        "defended",
+        "compare"
+      ]
+    }
+  ]
+}
